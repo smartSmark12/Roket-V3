@@ -547,6 +547,7 @@ class MainEngine:
         start = 0
         length = 3
         return "[" + self.get_keybind_keycode_name(keybind)[start : start + length].upper() + "]"
+
     
     # INTERNAL GAME RELATED SHIS
 
@@ -566,12 +567,12 @@ class MainEngine:
 
     def create_gamestate(self, ship:RoketBody, level:Level):
         if self.gamestate is not None:
-            print("Warning! A gamestate already exists! It will get overwritten")
+            print("\nWarning! A gamestate already exists! It will get overwritten")
 
         self.gamestate = GameState(
-            app     =self,
-            body    =ship,
-            level   =level
+            appInstance =self,
+            body        =ship,
+            level       =level
         ) # idk anymore XD
 
         # this is a bit cursed but it works, so...
@@ -588,6 +589,16 @@ made up of {len(level.stages)} stages
 
     def get_gamestate(self):
         return self.gamestate
+
+    def spawn_spawnable(self, spawnableName:str, spawnableTargetPos:tuple):
+        if spawnableName in self.roket_spawnables:
+            spawnablePrefab:SpawnablePrefab = self.roket_spawnables.get(spawnableName)
+
+            spawnablePrefab.create_spawnable(spawnableTargetPos) # incomplete
+
+    def destroy_spawnable(self, spawnableID:int): # need to keep ids?? painful
+        if spawnableID in self.gamestate.get_spawnables():
+            self.gamestate.get_spawnables().get(spawnableID)
 
     def regenerate_ship_mod_slot_panel(self):
         slot_panel:ShipModPanel = self.scene_handler.getScene("ship_modification").slot_panel
@@ -884,19 +895,8 @@ made up of {len(level.stages)} stages
         career = self.scene_handler.getScene("career")
 
         career.selector_display_text = f"{self.modloader.get_careers().get(self.active_career_name).get_display_name()} [{list(self.modloader.get_careers().keys()).index(self.active_career_name) + 1}/{len(list(self.modloader.get_careers().keys()))}]" # java got nothin on me! >:3
-
-    # game
-
-    def spawn_spawnable(self, spawnableName:str, spawnableTargetPos:tuple):
-        if spawnableName in self.roket_spawnables:
-            spawnablePrefab:SpawnablePrefab = self.roket_spawnables.get(spawnableName)
-
-            spawnablePrefab.create_spawnable(spawnableTargetPos) # incomplete
-
-    def destroy_spawnable(self, spawnableID:int): # need to keep ids?? painful
-        if spawnableID in self.gamestate.get_spawnables():
-            self.gamestate.get_spawnables().get(spawnableID)
-
+    
+    
     # SCENE UPDATES AND RENDERS
 
     ##################
@@ -1137,6 +1137,9 @@ made up of {len(level.stages)} stages
         # render all buttons
         for button in game.buttons:
             game.buttons[button].render()
+
+        # game object render
+        self.get_gamestate().render()
 
         self.draw("text", self.LAYER_UI_BOTTOM, {"text":str(game.time_display)})
 

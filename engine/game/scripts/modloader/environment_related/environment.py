@@ -7,3 +7,9 @@ class Environment:
 
         self.randomObjectEvents = randomObjectEvents
         self.forcedObjectEvents = forcedObjectEvents
+
+    def get_random_object_events(self):
+        return self.randomObjectEvents
+
+    def get_forced_object_events(self):
+        return self.forcedObjectEvents

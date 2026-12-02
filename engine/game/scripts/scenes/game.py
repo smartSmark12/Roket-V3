@@ -20,7 +20,7 @@ class GameScene(IntermediateScene):
 
         self.buttons["return"] = DirectionalButton(
             self.app,
-            pg.Rect(100, 100, gs.title_square_button_size, gs.title_square_button_size),
+            pg.Rect(self.app.to_scale((100, 100)), self.app.to_scale((gs.title_square_button_size, gs.title_square_button_size))),
             False,
             partial(self.scene_handler.setActiveScene, "main_menu")
         )

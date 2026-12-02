@@ -13,7 +13,9 @@ class ActionEvent:
             return self.params.get(paramName)
 
         else:
-            print(f"{__name__}: parameter {paramName} not found")
+            if paramName != "position": # a hack cause i cant stand this thing printing a million times a second that my RANDOMLY spawned object doesnt have a fucking position 
+                print(f"{__name__}: parameter {paramName} not found")
+            return None
 
     def get_condition(self):
         return self.condition

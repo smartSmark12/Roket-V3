@@ -26,7 +26,12 @@ class EventExecutor:
     def _validate_condition(self, event:ActionEvent): # will be different for every executor type
         return event.get_condition() < self.app.get_gamestate().get_game_time()
 
+    def _update(self): # override this update for custom update logic
+        pass
+
     def update(self):
+        self._update()
+
         while self._validate_condition(self._next_event()): # should stay same for every executor type
             self._execute_at_index()
 

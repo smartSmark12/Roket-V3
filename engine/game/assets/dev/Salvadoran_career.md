@@ -139,13 +139,13 @@
 *Ships unlocked from the start*
 
 #### Shuttle
-<img src="../img/ships/Shuttle/shuttle_anim2.png" alt="Shuttle" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/ships/Shuttle/shuttle_anim2.png" alt="Shuttle" width="100" class="showcase-image"/>
 
 ### Dyrriani
 *Pirate inspired / war ships*
 
 #### Fragment
-<img src="../img/else/lajf_buff.png" alt="fragment" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/else/lajf_buff.png" alt="fragment" width="100" class="showcase-image"/>
 
 - highly modular
 - almost fully dependent on modules
@@ -155,12 +155,12 @@
 *Modular, industrial, advanced ships*
 
 #### Freighter - working name
-<img src="../img/else/lajf_buff.png" alt="temp" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/else/lajf_buff.png" alt="temp" width="100" class="showcase-image"/>
 
 - heavy modular freighter-like ship
 
 #### Ghost - working name
-<img src="../img/ships/Runner/Runner_anim1.png" alt="temp runner" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/ships/Runner/Runner_anim1.png" alt="temp runner" width="100" class="showcase-image"/>
 
 - fast, cloaking ship (similar to Runner)
 - only a few modules, strong engine and cloaking module, weak weapons
@@ -169,12 +169,24 @@
 *Powerful specialized endgame ships*
 
 #### Second Sol
-<img src="../img/else/lajf_buff.png" alt="second sol" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/else/lajf_buff.png" alt="second sol" width="100" class="showcase-image"/>
 
 - one single powerful core laser
 
 #### Monolith - working name
-<img src="../img/else/lajf_buff.png" alt="temp" width="100" style="image-rendering: pixelated; border-radius: 0px !important;"/>
+<img src="../img/else/lajf_buff.png" alt="temp" width="100" class="showcase-image"/>
 
 - Tonk-like heavy armored slow ship with a powerful core
 - can call reinforcements?? (drones?)
+
+
+
+
+
+<!-- styles -->
+<style>
+  .showcase-image {
+    image-rendering: pixelated;
+    border-radius: 0px;
+  }
+</style>

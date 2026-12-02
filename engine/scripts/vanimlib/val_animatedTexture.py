@@ -1,6 +1,9 @@
 # modified; will backport to Nebula cause the original implementation is shit
-class AnimatedTexture():
-    def __init__(self, animation_frames: list, animation_time: int | float):
+
+from pygame import Surface
+
+class AnimatedTexture:
+    def __init__(self, animation_frames: list[Surface], animation_time: int | float):
         if len(animation_frames) == 0:
             print(f"{__name__}: fatal error! no animation frames were provided")
 
@@ -33,5 +36,5 @@ class AnimatedTexture():
         if self._active_frame_index > len(self.anim_frames) - 1:
             self._active_frame_index = 0
 
-    def get_current_frame(self):
+    def get_current_frame(self) -> Surface:
         return self.anim_frames[self._active_frame_index]

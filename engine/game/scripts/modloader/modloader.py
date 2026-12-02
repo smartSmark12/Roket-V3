@@ -3,41 +3,43 @@
 
 import pygame as pg
 
-from scripts.json_loader                                                import JsonLoader
-from scripts.core.settings                                              import *
-from game.scripts.modloader.modloader_definitions                       import ModDefinitions as md
-from vuilib.vui_flatpane                                                import flatpane # this whole flatpane vuilib system is fucking stupid; should redo it with NRS
-from vuilib.vui_flatpane_autoconvert                                    import convert_to_flatpane
+from scripts.json_loader                                                        import JsonLoader
+from scripts.core.settings                                                      import *
+from game.scripts.modloader.modloader_definitions                               import ModDefinitions as md
+from vuilib.vui_flatpane                                                        import flatpane # this whole flatpane vuilib system is fucking stupid; should redo it with NRS
+from vuilib.vui_flatpane_autoconvert                                            import convert_to_flatpane
 
-from game.scripts.modloader.roket_body_related.roket_body               import RoketBody
-from game.scripts.modloader.roket_body_related.roket_module_type        import RoketModuleType
-from game.scripts.modloader.roket_body_related.roket_module             import RoketModule
-from game.scripts.modloader.roket_body_related.roket_module_slot        import RoketModuleSlot
-from game.scripts.modloader.roket_spawnable_related.spawnable_prefab    import SpawnablePrefab
-from game.scripts.modloader.roket_spawnable_related.spawnable_navigator import Navigator
-from game.scripts.modloader.career_related.career                       import Career
-from game.scripts.modloader.level_related.level                         import Level
-from game.scripts.modloader.environment_related.environment             import Environment
-from game.scripts.modloader.localization_related.localizationResource   import LocalizationResource
-from game.scripts.event_related.action_event                            import ActionEvent
-from game.scripts.event_related.environment_action_event                import EnvActionEvent
-from game.scripts.event_related.action_event_type                       import ActionEventType
+from game.scripts.modloader.roket_body_related.roket_body                       import RoketBody
+from game.scripts.modloader.roket_body_related.roket_module_type                import RoketModuleType
+from game.scripts.modloader.roket_body_related.roket_module                     import RoketModule
+from game.scripts.modloader.roket_body_related.roket_module_slot                import RoketModuleSlot
+from game.scripts.modloader.roket_spawnable_related.spawnable_prefab            import SpawnablePrefab
+from game.scripts.modloader.roket_spawnable_related.spawnable_navigator         import Navigator
+from game.scripts.modloader.career_related.career                               import Career
+from game.scripts.modloader.level_related.level                                 import Level
+from game.scripts.modloader.level_related.stage                                 import Stage
+from game.scripts.modloader.environment_related.environment                     import Environment
+from game.scripts.modloader.environment_related.environment_spawnable_prefab    import EnvSpawnablePrefab
+from game.scripts.modloader.localization_related.localizationResource           import LocalizationResource
+from game.scripts.event_related.action_event                                    import ActionEvent
+from game.scripts.event_related.environment_action_event                        import EnvActionEvent
+from game.scripts.event_related.action_event_type                               import ActionEventType
 
 class ModLoader:
     def __init__(self, appInstance):
         self.app = appInstance
 
         # feature memory
-        self.mod_bodies         :dict[str,RoketBody]        = {}
-        self.mod_module_types   :list[RoketModuleType]      = [] # !list
-        self.mod_modules        :dict[str,RoketModule]      = {}
-        self.mod_spawnables     :dict[str,SpawnablePrefab]  = {}
-        self.mod_careers        :dict[str,Career]           = {}
-        self.mod_levels         :dict[str,Level]            = {}
-        self.mod_environments   :dict[str,Environment]      = {}
-        self.mod_env_objects    :dict[str,SpawnablePrefab]  = {}
-        self.mod_localizations  :list[LocalizationResource] = [] # !list
-        self.mod_menu_music     :dict[str,str]              = {}
+        self.mod_bodies         :dict[str,RoketBody]            = {}
+        self.mod_module_types   :list[RoketModuleType]          = [] # !list
+        self.mod_modules        :dict[str,RoketModule]          = {}
+        self.mod_spawnables     :dict[str,SpawnablePrefab]      = {}
+        self.mod_careers        :dict[str,Career]               = {}
+        self.mod_levels         :dict[str,Level]                = {}
+        self.mod_environments   :dict[str,Environment]          = {}
+        self.mod_env_objects    :dict[str,EnvSpawnablePrefab]   = {}
+        self.mod_localizations  :list[LocalizationResource]     = [] # !list
+        self.mod_menu_music     :dict[str,str]                  = {}
 
     def get_roket_bodies(self):
         return self.mod_bodies
@@ -457,55 +459,66 @@ class ModLoader:
                     # generate sprite name
                     sprite_name = f"{spawnable_name}_anim_{sprite_index}"
 
-                    sprite_dict[sprite_index] = self.app.sprite_handler.load_sprite(sprite_name, sprite_path, (100,100), "ca")
+                    sprite_dict[sprite_index] = self.app.sprite_handler.load_sprite(sprite_name, sprite_path, (spawnable["size"], spawnable["size"]), "ca")
 
 
                 # create final flatpane
                 spawnable_sprite = flatpane("sprite", sprite_dict, sprite=0)
 
-                # collider
-                collision_rect = pg.Rect( # unused by env spawnables
-                    0,
-                    0,
-                    100,
-                    100
-                )
-
-                navigator = Navigator(self, "straight")
+                
 
                 # spawnable
-                self.mod_env_objects[spawnable_name] = SpawnablePrefab( # the spawnable prefab is used ## yeah its late 
-                    appInstance     =self.app,
-                    name            =spawnable_name,
-                    displayName     =spawnable_name,    # unused
-                    collider        =collision_rect,    # unused
-                    sprites         =spawnable_sprite,
-                    navigator       =navigator,         # always straight
-                    actions         ={},                # no actions
-                    moveSpeed       =spawnable["speed"]
+                self.mod_env_objects[spawnable_name] = EnvSpawnablePrefab( # the spawnable prefab is used ## yeah its late 
+                    appInstance                     = self.app,
+                    name                            = spawnable_name,
+                    sprites                         = spawnable_sprite,
+                    animationLength                 = spawnable["animation_length"],
+                    speed                           = spawnable["speed"],
+                    size                            = spawnable["size"],
+                    sizeMultiplierMinMax            = spawnable["size_multiplier_min_max"],
+                    rotationSpeed                   = spawnable["rotation_speed"],
+                    rotationSpeedMultiplierMinMax   = spawnable["rotation_speed_multiplier_min_max"],
+                    params= {} # ?
                 )
 
         # debug
         print("--------\nLoaded environment objects:\n")
 
         for spawnable_name, spawnable in self.mod_env_objects.items():
-            print(f"{spawnable.spawnableDisplayName} ({spawnable.spawnableName})")
+            print(f"{spawnable_name}")
 
         print("")
-    
 
     def _load_levels(self, source:list):
         
         for single_source in source:
             data = JsonLoader.load_from_file(single_source)
+
             for level_name, level in data[md.MOD_FEATURE_LEVEL].items():
+
+                lev_stages = []
+
+                for stage_name, stage_src in level["stages"].items():
+                    lev_stages.append(Stage(
+                        self.app,
+                        stage_name,
+                        stage_src["stage_change_text"],
+                        stage_src["environment"],
+                        stage_src["events"]["random"]["spawnables"],
+                        stage_src["events"]["random"]["ship_action"],
+                        stage_src["events"]["forced"]["spawnables"],
+                        stage_src["events"]["forced"]["ship_action"],
+                        stage_src["events"]["forced"]["unlock_action"],
+                        stage_src["events"]["forced"]["dialogue"],
+                    ))
+
                 lev = Level(
                     appInstance=self.app,
                     name=level_name,
                     displayName=level["display_name"],
                     icon=level["icon"], # needs to be loaded and scaled actually or use the image frame idk ## using sprite window ('image frame') in level selector
                     importance=level['importance'],
-                    stages=level["stages"],
+                    stages=lev_stages,
                     requirements=level["requirements"],
                     allowedShips=level["allowed_ships"],
                     disallowedShips=level["disallowed_ships"]
@@ -517,7 +530,7 @@ class ModLoader:
         print("--------\nLoaded levels:\n")
 
         for level_name, level in self.mod_levels.items():
-            print(f"{level.displayName} ({level_name})")
+            print(f"{level.displayName} ({level_name}) with {len(level.stages)} stages")
 
         print("") # sep
 

@@ -23,7 +23,7 @@ class SpriteHandlerJSON:
         try:
             image = pg.image.load(os.path.join(spriteFilePath))
         except:
-            print(f"can't load {spriteName} into memory")
+            print(f"{__name__}: can't load {spriteName} into memory")
             return
         
         try:
@@ -32,7 +32,7 @@ class SpriteHandlerJSON:
             else:
                 image = self.rescale_sprite(image, size)
         except:
-            print(f"can't scale {spriteName} to size {float(size[0])}:{float(size[1])} (realscale: {realscale})")
+            print(f"{__name__}: can't scale {spriteName} to size {float(size[0])}:{float(size[1])} (realscale: {realscale})")
             return
 
         try:
@@ -41,7 +41,7 @@ class SpriteHandlerJSON:
                 case "ca": image = image.convert_alpha()
                 case _: pass # no convert
         except:
-            print(f"can't convert {spriteName}")
+            print(f"{__name__}: can't convert {spriteName}")
             return
         
         self.app.sprites[spriteName] = image
@@ -75,7 +75,7 @@ class SpriteHandlerJSON:
             try:
                 image = pg.image.load(os.path.join(file[0]))
             except:
-                print(f"can't load {file_name} into memory")
+                print(f"{__name__}: can't load {file_name} into memory")
                 errors["m"] += 1
 
             if file[1] != None:
@@ -83,7 +83,7 @@ class SpriteHandlerJSON:
                     """ image = pg.transform.scale(image, (file[1][0], file[1][1])) """
                     image = self.real_scale_sprite(image, (file[1][0], file[1][1]))
                 except:
-                    print(f"can't scale {file_name} to size {float(file[1][0])}:{float(file[1][1])}")
+                    print(f"{__name__}: can't scale {file_name} to size {float(file[1][0])}:{float(file[1][1])}")
                     errors["s"] += 1
 
             try:
@@ -92,7 +92,7 @@ class SpriteHandlerJSON:
                     case "ca": image = image.convert_alpha()
                     case _: pass # no convert
             except:
-                print(f"can't convert {file_name}")
+                print(f"{__name__}: can't convert {file_name}")
                 errors["c"] += 1
 
             self.app.sprites[file_name] = image
