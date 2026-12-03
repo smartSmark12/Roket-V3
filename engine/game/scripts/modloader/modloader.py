@@ -389,9 +389,10 @@ class ModLoader:
                         randomActionEvents[event_index] = EnvActionEvent(
                             appInstance     =self.app,
                             actionCondition =event["antichance"],
-                            actionPeriod    =event["period"],
                             actionType      =ActionEventType.ACTION_ENV_SPAWN,
                             actionParams    ={
+                                "period":event["period"],
+                                "rotation_initial":event["rotation_initial"],
                                 "layer":int(Helper.clamp(event["layer"],self.app.LAYER_GAME_ENV_1, self.app.LAYER_GAME_ENV_5)),
                                 "spawnable":event["spawnable"]
                             }
@@ -403,11 +404,14 @@ class ModLoader:
                 for event_index in range(len(environment["environment_object_events"]["forced"])):
                     try:
                         event = environment["environment_object_events"]["forced"][event_index]
-                        forcedActionEvents[event_index] = ActionEvent(
+                        forcedActionEvents[event_index] = EnvActionEvent(
                             appInstance     =self.app,
-                            actionCondition =event["antichance"],
+                            actionCondition =event["time"],
                             actionType      =ActionEventType.ACTION_ENV_SPAWN,
                             actionParams    ={
+                                "position":event["position"],
+                                "rotation_initial":event["rotation_initial"],
+                                "layer":int(Helper.clamp(event["layer"],self.app.LAYER_GAME_ENV_1, self.app.LAYER_GAME_ENV_5)),
                                 "spawnable":event["spawnable"]
                             }
                         )
@@ -479,7 +483,6 @@ class ModLoader:
                     speed                           = spawnable["speed"],
                     size                            = spawnable["size"],
                     sizeMultiplierMinMax            = spawnable["size_multiplier_min_max"],
-                    rotationInitial                 = spawnable["rotation_initial"],
                     rotationSpeed                   = spawnable["rotation_speed"],
                     rotationSpeedMultiplierMinMax   = spawnable["rotation_speed_multiplier_min_max"],
                     params= {} # ?

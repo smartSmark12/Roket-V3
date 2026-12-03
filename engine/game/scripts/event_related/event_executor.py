@@ -15,7 +15,7 @@ class EventExecutor:
         self.action_type = ActionEventType
         self.action_target = ActionEventTarget
 
-        self.current_event_index = 0
+        self.current_event_index = -1 # has to start at -1 cause _next returns this + 1
 
     def _next(self):
         return int(Helper.clamp(self.current_event_index + 1, 0, len(self.actionlist) - 1))
@@ -32,10 +32,9 @@ class EventExecutor:
     def update(self):
         self._update()
 
-        while self._validate_condition(self._next_event()): # should stay same for every executor type
-            self._execute_at_index()
-
+        while self._validate_condition(self._next_event()) and self.current_event_index < len(self.actionlist) - 1: # should stay same for every executor type
             self.current_event_index += 1
+            self._execute_at_index(self.current_event_index)
 
     def _execute_event(self, event:ActionEvent):
         match event.atype:

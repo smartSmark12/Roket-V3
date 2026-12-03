@@ -11,23 +11,58 @@
                     {
                         "period": 0.1,
                         "antichance": 1,
-                        "layer":2,
+                        "rotation_initial": 360,
+                        "layer": 2,
                         "spawnable": "star1"
                     },
                     {
                         "period": 0.1,
                         "antichance": 1,
-                        "layer":2,
+                        "rotation_initial": 360,
+                        "layer": 2,
                         "spawnable": "star2"
                     },
                     {
                         "period": 0.1,
                         "antichance": 1,
-                        "layer":2,
+                        "rotation_initial": 360,
+                        "layer": 2,
                         "spawnable": "star3"
                     }
                 ],
-                "forced": []
+                "forced": [
+                    {
+                        "time": 4,
+                        "layer": 3,
+                        "position": [
+                            100,
+                            100
+                        ],
+                        "rotation_initial": 45,
+                        "spawnable": "planet1"
+                    },
+                    {
+                        "time": 5,
+                        "layer": 2,
+                        "position": [
+                            300,
+                            100
+                        ],
+                        "rotation_initial": 0,
+                        "spawnable": "planet2"
+                    }
+                    ,
+                    {
+                        "time": 6,
+                        "layer": 4,
+                        "position": [
+                            500,
+                            100
+                        ],
+                        "rotation_initial": 0,
+                        "spawnable": "planet2"
+                    }
+                ]
             }
         }
     },

@@ -7,6 +7,7 @@ from engine.game.scripts.modloader.obstacle_related.obstacle import Obstacle
 from engine.game.scripts.modloader.level_related.level import Level
 from engine.game.scripts.modloader.environment_related.environment import Environment
 from engine.game.scripts.event_related.environment_probability_event_executor import EnvironmentProbabilityExecutor
+from engine.game.scripts.event_related.environment_actionevent_event_executor import EnvironmentActioneventExecutor
 
 from scripts.core.settings import WIDTH, HEIGHT
 
@@ -26,7 +27,7 @@ class GameState:
 
         # executors
         self.envProbabilityExecutor = EnvironmentProbabilityExecutor(self.app, list(self.static_level.get_active_stage().get_environment().get_random_object_events().values())) # oh lawd have mercy-
-        self.envActioneventExecutor = None
+        self.envActioneventExecutor = EnvironmentActioneventExecutor(self.app, list(self.static_level.get_active_stage().get_environment().get_forced_object_events().values()))
         self.spawnableProbabilityExecutor = None
         self.spawnableActioneventExecutor = None
 
@@ -83,6 +84,7 @@ class GameState:
 
         # executors
         self.envProbabilityExecutor.update()
+        self.envActioneventExecutor.update()
 
         # spawnables
         self._update_env_objects()

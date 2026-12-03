@@ -8,7 +8,7 @@ from game.scripts.modloader.environment_related.environment_spawnable_prefab imp
 from game.scripts.modloader.environment_related.environment_spawnable import EnvSpawnable
 from game.scripts.alarm import Alarm
 
-from scripts.core.settings import WIDTH # 1:1 game window ig?
+from scripts.core.settings import WIDTH, GAME_WINDOW_SIZE
 
 class EnvironmentProbabilityExecutor(EventExecutor):
     def __init__(self, appInstance, actionList:list[EnvActionEvent]):
@@ -23,7 +23,7 @@ class EnvironmentProbabilityExecutor(EventExecutor):
 
             alarm = Alarm(
                 f"actionEvent_alarm_{str(action_index)}",
-                action.get_period(),
+                action.get_param("period"),
                 partial(self._execute_event, action),
                 True
             )
@@ -70,6 +70,7 @@ class EnvironmentProbabilityExecutor(EventExecutor):
                     # get env spawnable params
                     spawnable_name = event.get_param("spawnable")
                     spawnable_layer = event.get_param("layer")
+                    spawnable_rotation = event.get_param("rotation_initial")
                     """ spawnable_pos = event.get_param("position") """ # for a forced one
 
                     # get prefab from params
@@ -78,10 +79,11 @@ class EnvironmentProbabilityExecutor(EventExecutor):
                     # create object from prefab
                     spawnable = prefab.create_spawnable(
                         (
-                            random.uniform(0, WIDTH),
+                            random.uniform((WIDTH - GAME_WINDOW_SIZE[0]) / 2, WIDTH - ((WIDTH - GAME_WINDOW_SIZE[0]) / 2)), # this feels stupid?
                             -2 * prefab.spawnableSize * prefab.spawnableSizeMult[1] if prefab.spawnableSpeed[1] > 0 else 2 * prefab.spawnableSize * prefab.spawnableSizeMult[1]
                         ),
-                        spawnable_layer
+                        spawnable_layer,
+                        random.uniform(-spawnable_rotation, spawnable_rotation)
                     )
 
                     # add object into game (spawn)

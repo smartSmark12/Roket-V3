@@ -15,7 +15,6 @@
                 1,
                 2
             ],
-            "rotation_initial":360,
             "rotation_speed": 10,
             "rotation_speed_multiplier_min_max": [
                 1,
@@ -37,7 +36,6 @@
                 1,
                 2
             ],
-            "rotation_initial":360,
             "rotation_speed": 10,
             "rotation_speed_multiplier_min_max": [
                 1,
@@ -59,11 +57,56 @@
                 1,
                 2
             ],
-            "rotation_initial":360,
             "rotation_speed": 10,
             "rotation_speed_multiplier_min_max": [
                 1,
                 4
+            ]
+        },
+        "planet1": {
+            "sprite_source": "internal",
+            "animation_sprites": [
+                "img/planets/TitlePlanet0_0.png",
+                "img/planets/TitlePlanet0_1.png",
+                "img/planets/TitlePlanet0_2.png"
+            ],
+            "animation_length": 3,
+            "speed": [
+                0,
+                50
+            ],
+            "size": 100,
+            "size_multiplier_min_max": [
+                1,
+                2
+            ],
+            "rotation_speed": 5,
+            "rotation_speed_multiplier_min_max": [
+                1,
+                1
+            ]
+        },
+        "planet2": {
+            "sprite_source": "internal",
+            "animation_sprites": [
+                "img/planets/TitlePlanet1_0.png",
+                "img/planets/TitlePlanet1_1.png",
+                "img/planets/TitlePlanet1_2.png"
+            ],
+            "animation_length": 3,
+            "speed": [
+                0,
+                50
+            ],
+            "size": 100,
+            "size_multiplier_min_max": [
+                1,
+                2
+            ],
+            "rotation_speed": -5,
+            "rotation_speed_multiplier_min_max": [
+                1,
+                1
             ]
         }
     }
