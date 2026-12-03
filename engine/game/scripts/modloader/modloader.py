@@ -25,6 +25,8 @@ from game.scripts.event_related.action_event                                    
 from game.scripts.event_related.environment_action_event                        import EnvActionEvent
 from game.scripts.event_related.action_event_type                               import ActionEventType
 
+from game.scripts.helper import Helper
+
 class ModLoader:
     def __init__(self, appInstance):
         self.app = appInstance
@@ -390,6 +392,7 @@ class ModLoader:
                             actionPeriod    =event["period"],
                             actionType      =ActionEventType.ACTION_ENV_SPAWN,
                             actionParams    ={
+                                "layer":int(Helper.clamp(event["layer"],self.app.LAYER_GAME_ENV_1, self.app.LAYER_GAME_ENV_5)),
                                 "spawnable":event["spawnable"]
                             }
                         )
@@ -476,6 +479,7 @@ class ModLoader:
                     speed                           = spawnable["speed"],
                     size                            = spawnable["size"],
                     sizeMultiplierMinMax            = spawnable["size_multiplier_min_max"],
+                    rotationInitial                 = spawnable["rotation_initial"],
                     rotationSpeed                   = spawnable["rotation_speed"],
                     rotationSpeedMultiplierMinMax   = spawnable["rotation_speed_multiplier_min_max"],
                     params= {} # ?

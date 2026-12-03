@@ -8,13 +8,58 @@
             "animation_length": 1,
             "speed": [
                 0,
-                100
+                400
             ],
-            "size": 100,
+            "size": 30,
             "size_multiplier_min_max": [
                 1,
                 2
             ],
+            "rotation_initial":360,
+            "rotation_speed": 10,
+            "rotation_speed_multiplier_min_max": [
+                1,
+                4
+            ]
+        },
+        "star2": {
+            "sprite_source": "internal",
+            "animation_sprites": [
+                "img/stars/star2.png"
+            ],
+            "animation_length": 1,
+            "speed": [
+                0,
+                200
+            ],
+            "size": 20,
+            "size_multiplier_min_max": [
+                1,
+                2
+            ],
+            "rotation_initial":360,
+            "rotation_speed": 10,
+            "rotation_speed_multiplier_min_max": [
+                1,
+                4
+            ]
+        },
+        "star3": {
+            "sprite_source": "internal",
+            "animation_sprites": [
+                "img/stars/star3.png"
+            ],
+            "animation_length": 1,
+            "speed": [
+                0,
+                100
+            ],
+            "size": 10,
+            "size_multiplier_min_max": [
+                1,
+                2
+            ],
+            "rotation_initial":360,
             "rotation_speed": 10,
             "rotation_speed_multiplier_min_max": [
                 1,

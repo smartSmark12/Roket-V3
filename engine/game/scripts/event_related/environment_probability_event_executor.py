@@ -69,16 +69,20 @@ class EnvironmentProbabilityExecutor(EventExecutor):
                 try:
                     # get env spawnable params
                     spawnable_name = event.get_param("spawnable")
+                    spawnable_layer = event.get_param("layer")
                     """ spawnable_pos = event.get_param("position") """ # for a forced one
 
                     # get prefab from params
                     prefab = self.get_prefab(spawnable_name)
 
                     # create object from prefab
-                    spawnable = prefab.create_spawnable((
-                        random.random() * WIDTH,
-                        -2 * prefab.spawnableSize * prefab.spawnableSizeMult[1] if prefab.spawnableSpeed[1] > 0 else 2 * prefab.spawnableSize * prefab.spawnableSizeMult[1]
-                    ))
+                    spawnable = prefab.create_spawnable(
+                        (
+                            random.uniform(0, WIDTH),
+                            -2 * prefab.spawnableSize * prefab.spawnableSizeMult[1] if prefab.spawnableSpeed[1] > 0 else 2 * prefab.spawnableSize * prefab.spawnableSizeMult[1]
+                        ),
+                        spawnable_layer
+                    )
 
                     # add object into game (spawn)
                     self.app.get_gamestate().spawn_env_object(

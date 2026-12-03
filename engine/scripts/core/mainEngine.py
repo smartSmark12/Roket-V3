@@ -164,6 +164,10 @@ class MainEngine:
         self.LAYER_POPUP_TOP = 15
         self.LAYER_POPUP_TEXT = 16
 
+        # render layers for game environment objects
+        self.LAYER_GAME_ENV_1 = 5
+        self.LAYER_GAME_ENV_5 = self.LAYER_GAME_ENV_1 + 4
+
         self.animations_to_render = []
         self.to_render = []
         self.to_render_full = [] # for use in multithreaded rendering; no touchy >:3

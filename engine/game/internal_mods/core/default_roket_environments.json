@@ -9,9 +9,22 @@
             "environment_object_events": {
                 "random": [
                     {
-                        "period": 0.4,
+                        "period": 0.1,
                         "antichance": 1,
+                        "layer":2,
                         "spawnable": "star1"
+                    },
+                    {
+                        "period": 0.1,
+                        "antichance": 1,
+                        "layer":2,
+                        "spawnable": "star2"
+                    },
+                    {
+                        "period": 0.1,
+                        "antichance": 1,
+                        "layer":2,
+                        "spawnable": "star3"
                     }
                 ],
                 "forced": []

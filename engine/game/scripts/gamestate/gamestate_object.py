@@ -8,6 +8,8 @@ from engine.game.scripts.modloader.level_related.level import Level
 from engine.game.scripts.modloader.environment_related.environment import Environment
 from engine.game.scripts.event_related.environment_probability_event_executor import EnvironmentProbabilityExecutor
 
+from scripts.core.settings import WIDTH, HEIGHT
+
 class GameState:
     def __init__(self, appInstance, body:RoketBody, level:Level):
         self.app = appInstance
@@ -58,6 +60,16 @@ class GameState:
             env_object:EnvSpawnable = self.environment_objects[env_object_index]
 
             env_object.update()
+
+            # remove objects off screen ## will eventually have to handle sideways moving objects too
+            if env_object.pos[1] > HEIGHT + env_object.size * env_object.sizeMult and env_object.speed[1] > 0:
+                self.environment_objects[env_object_index] = None
+
+            elif env_object.pos[1] < 0 - env_object.size * env_object.sizeMult and env_object.speed[1] < 0:
+                self.environment_objects[env_object_index] = None
+
+        # remove pass
+        self.environment_objects = [i for i in self.environment_objects if i is not None]
 
     def _render_env_objects(self):
         for env_object_index in range(len(self.environment_objects)):
