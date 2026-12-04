@@ -9,21 +9,21 @@
             "environment_object_events": {
                 "random": [
                     {
-                        "period": 0.1,
+                        "period": 0.3,
                         "antichance": 1,
                         "rotation_initial": 360,
                         "layer": 2,
                         "spawnable": "star1"
                     },
                     {
-                        "period": 0.1,
+                        "period": 0.3,
                         "antichance": 1,
                         "rotation_initial": 360,
                         "layer": 2,
                         "spawnable": "star2"
                     },
                     {
-                        "period": 0.1,
+                        "period": 0.3,
                         "antichance": 1,
                         "rotation_initial": 360,
                         "layer": 2,
